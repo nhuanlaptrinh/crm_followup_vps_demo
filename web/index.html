@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CRM Follow-up VPS Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">CRM Follow-up Center</p>
+        <h1>Trợ lý chăm sóc khách hàng 24/24</h1>
+        <p class="subtext">Theo dõi cơ hội bán hàng, cảnh báo khách quá hạn và ưu tiên việc cần xử lý từ file Excel.</p>
+      </div>
+      <div class="header-actions">
+        <div class="live-pill"><span></span>LIVE VPS</div>
+        <button id="refreshBtn" type="button">Cập nhật</button>
+      </div>
+    </header>
+
+    <section class="meta-strip">
+      <div>
+        <span>Lần quét gần nhất</span>
+        <strong id="updatedAt">Đang tải...</strong>
+      </div>
+      <div>
+        <span>Nguồn dữ liệu</span>
+        <strong id="sourceFile">Excel</strong>
+      </div>
+      <div>
+        <span>Trạng thái worker</span>
+        <strong id="message">Đang đọc dữ liệu...</strong>
+      </div>
+    </section>
+
+    <section class="kpi-grid">
+      <article class="kpi kpi-primary">
+        <span>Cần follow-up</span>
+        <strong id="needFollowUp">0</strong>
+        <em>khách cần xử lý</em>
+      </article>
+      <article class="kpi kpi-danger">
+        <span>Đã quá hạn</span>
+        <strong id="overdue">0</strong>
+        <em>cần ưu tiên</em>
+      </article>
+      <article class="kpi kpi-warning">
+        <span>Cần gọi hôm nay</span>
+        <strong id="today">0</strong>
+        <em>đúng lịch hẹn</em>
+      </article>
+      <article class="kpi kpi-value">
+        <span>Giá trị cần xử lý</span>
+        <strong id="urgentValue">0đ</strong>
+        <em>pipeline nóng</em>
+      </article>
+    </section>
+
+    <section class="analytics-grid">
+      <article class="panel chart-panel">
+        <div class="panel-head">
+          <div>
+            <span>Tình trạng pipeline</span>
+            <h2>Phân bổ cơ hội</h2>
+          </div>
+          <strong id="pipelineValue">0đ</strong>
+        </div>
+        <div class="donut-wrap">
+          <canvas id="statusChart" width="280" height="280"></canvas>
+          <div id="statusLegend" class="legend"></div>
+        </div>
+      </article>
+
+      <article class="panel chart-panel">
+        <div class="panel-head">
+          <div>
+            <span>Khối lượng theo nhân sự</span>
+            <h2>Ai cần xử lý hôm nay</h2>
+          </div>
+          <strong><span id="hotCustomers">0</span> Hot</strong>
+        </div>
+        <canvas id="ownerChart" height="250"></canvas>
+      </article>
+
+      <article class="panel chart-panel source-panel">
+        <div class="panel-head">
+          <div>
+            <span>Nguồn khách hàng</span>
+            <h2>Kênh tạo cơ hội</h2>
+          </div>
+        </div>
+        <canvas id="sourceChart" height="230"></canvas>
+      </article>
+    </section>
+
+    <section class="panel action-panel">
+      <div class="panel-head">
+        <div>
+          <span>Danh sách hành động</span>
+          <h2>Khách nên xử lý trước</h2>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Công ty</th>
+              <th>Nhu cầu</th>
+              <th>Phụ trách</th>
+              <th>Giá trị</th>
+              <th>Trạng thái</th>
+            </tr>
+          </thead>
+          <tbody id="customerRows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
